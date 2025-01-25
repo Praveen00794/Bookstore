@@ -29,13 +29,15 @@ namespace Bookstore.Controllers
 
             return View();
         }
-        [AllowAnonymous]
+        //[AllowAnonymous]
         [HttpGet]
         public ActionResult Loginpage()
         {
+            Session.Clear();
+            Session.Abandon();
             return View();
         }
-        [AllowAnonymous]
+        //[AllowAnonymous]
         [HttpPost]
         public ActionResult Loginpage(UserDetails model)
         {
@@ -44,7 +46,8 @@ namespace Bookstore.Controllers
             {
                 if(objDAL.Verifylogin(model.Username, model.Password))
                     {
-                    FormsAuthentication.SetAuthCookie(model.Username, false);
+                    Session["Username"] = model.Username;
+                    //FormsAuthentication.SetAuthCookie(model.Username, false);
                     return RedirectToAction("BookPage", "Books");
                 }
                 else
@@ -58,7 +61,7 @@ namespace Bookstore.Controllers
         }
         public ActionResult Logout()
         {
-            FormsAuthentication.SignOut();
+            //FormsAuthentication.SignOut();
             return RedirectToAction("Loginpage","Home");
         }
     }

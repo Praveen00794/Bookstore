@@ -6,7 +6,8 @@ using System.Web.Mvc;
 using Bookstore.Models;
 using Bookstore.BussinessLogic;
 namespace Bookstore.Controllers
-{[Authorize]
+{
+    [SessionExpire]
     public class BooksController : Controller
     {
          BookstoreDAL ObjDAL = new BookstoreDAL();

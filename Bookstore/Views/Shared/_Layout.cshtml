@@ -6,6 +6,7 @@
     <title>@ViewBag.Title - My ASP.NET Application</title>
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
+   
 </head>
 <body>
     <div class="navbar navbar-inverse navbar-fixed-top">
@@ -24,17 +25,38 @@
                     <li>@Html.ActionLink("About", "About", "Home")</li>
                     <li>@Html.ActionLink("Contact", "Contact", "Home")</li>
                 </ul>
-                @if (User.Identity.IsAuthenticated)
+                @*@if (User.Identity.IsAuthenticated)
+        {
+
+            <ul class="nav navbar-nav" style="float:right">
+                <li>@Html.ActionLink("Logout", "Logout", "Home")</li>
+                <li><a>@User.Identity.Name</a></li>
+
+            </ul>*@
+                @if (Session["Username"] != null)
                 {
-
                     <ul class="nav navbar-nav" style="float:right">
-                        <li>@Html.ActionLink("Logout", "Logout", "Home")</li>
-                        <li><a>@User.Identity.Name</a></li>
-
+                        <li class="nav-item dropdown">
+                            <a class="navbar-nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+                                <div>
+                                    @Session["Username"]
+                                </div>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <div class="item-header">
+                                    <h6 style="background-color:yellow;display:flex;justify-content:center">Books Store </h6>
+                                </div>
+                                <div class="item-content">
+                                    <ul class="settings-list">
+                                       <li style="background-color:yellow;display:flex;justify-content:center">Hi @Session["Username"]</li>
+                                        <li style="background-color:yellow;display:flex;justify-content:center"><a href="../Home">Log Out</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
                     </ul>
-
-
                 }
+
             </div>
            
         </div>

@@ -224,6 +224,51 @@
         $(tableid).append(headerTr$);
         return columnSet;
     }
+    function updateTime() {
+        var now = new Date();
+        var formattedTime = now.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+        });
+        $("#currentTime").text(formattedTime);
+    }
 
+    // Update the time every second
+    setInterval(updateTime, 1000);
+
+    // Initial call to display the time immediately when the page loads
+    updateTime();
+
+    var seconds = 0;
+    var minutes = 0;
+    var hours = 0;
+
+    function updateTimer() {
+        seconds++;
+        if (seconds >= 60) {
+            seconds = 0;
+            minutes++;
+            if (minutes >= 60) {
+                minutes = 0;
+                hours++;
+            }
+        }
+
+        // Format the time as HH:MM:SS
+        var formattedTime =
+            (hours < 10 ? "0" + hours : hours) + ":" +
+            (minutes < 10 ? "0" + minutes : minutes) + ":" +
+            (seconds < 10 ? "0" + seconds : seconds);
+
+        $("#timer").text(formattedTime);
+    }
+
+    // Update the timer every second
+    setInterval(updateTimer, 1000);
+
+    // Initialize the timer display
+    updateTimer();
 
 })
