@@ -26,7 +26,7 @@ namespace Bookstore.Controllers
         public ActionResult Contact()
         {
             ViewBag.Message = "Your contact page.";
-            dd
+
             return View();
         }
         [AllowAnonymous]
